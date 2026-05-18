@@ -67,7 +67,19 @@ Use `AskUserQuestion` (single-select):
 
 ### Step 6 — Output path
 
-Ask the user for the absolute path where the cleaned `.ics` should be written. Suggest a default if you can derive one (e.g., if `$SRC` is a local file at `/path/to/foo.ics`, propose `/path/to/foo_cleaned.ics`). Save as `$DST`.
+Ask the user for the absolute path where the cleaned `.ics` should be written. Save as `$DST`.
+
+**Derive the suggested default basename from the kept course tags** by running:
+
+```bash
+bash <skill-dir>/scripts/suggest_name.sh <kept_tag_1> <kept_tag_2> ...
+```
+
+Pass the kept tags exactly as they came out of `preview.sh` (lowercase, with underscores). The script uppercases each tag and strips underscores, concatenates them, and appends `canvasevents.ics`. So keeping `badm_567` + `mba_547` yields `BADM567MBA547canvasevents.ics`. The `(untagged)` pseudo-tag is ignored; if nothing remains, the script falls back to `canvas_cleaned.ics`.
+
+For the directory portion of the default:
+- If `$SRC` is a local file at `/path/to/foo.ics`, prefix the suggested basename with `/path/to/`.
+- If `$SRC` is a remote URL (no meaningful local directory), prefix with `/Users/<user>/Desktop/` (or the user's home Desktop).
 
 ### Step 7 — Apply and report
 
